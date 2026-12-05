@@ -37,6 +37,9 @@ jobs:
       - name: Test release version validation
         run: bash .github/scripts/test-validate-version.sh
 
+      - name: Test startup update switch
+        run: bash .github/scripts/test-entrypoint-updates.sh
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4.4.1
 

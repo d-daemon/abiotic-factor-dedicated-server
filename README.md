@@ -67,6 +67,7 @@ Compose reads `.env` automatically. The most useful settings are:
 | `SERVER_PASSWORD` | | Join password; empty means public |
 | `WORLD_SAVE_NAME` | `Cascade` | World save name |
 | `MAX_PLAYERS` | `6` | Player limit |
+| `AUTO_UPDATE` | `true` | Check for and validate game files on startup; set to `false` to keep the existing files |
 | `GAME_PORT` | `7777` | Game UDP port |
 | `QUERY_PORT` | `27015` | Steam query UDP port |
 | `DISCORD_WEBHOOK_URL` | | Optional Discord webhook for a startup server-info notification |
@@ -103,7 +104,7 @@ docker compose stop                       # Stop, keep data
 docker compose down                       # Remove container and network
 ```
 
-SteamCMD validates the server files every time the container starts, so restarting also checks for game updates. If startup fails, inspect the logs with `docker compose logs --tail=200 abiotic-server`; common causes are insufficient disk space, a failed download, or blocked UDP ports.
+By default, SteamCMD validates the server files every time the container starts, so restarting also checks for game updates. Set `AUTO_UPDATE=false` to skip that check and use the files already in `game_data`; set it back to `true` and recreate the container when you want to update. This setting controls startup checks only and does not run a background update schedule. If startup fails, inspect the logs with `docker compose logs --tail=200 abiotic-server`; common causes are insufficient disk space, a failed download, or blocked UDP ports.
 
 ## License and game files
 

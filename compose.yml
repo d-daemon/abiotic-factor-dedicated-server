@@ -15,6 +15,7 @@ services:
       - QUERY_PORT=${QUERY_PORT:-27015}
       - ADDITIONAL_ARGS=${ADDITIONAL_ARGS:--useperfthreads -NoAsyncLoadingThread}
       - APP_ID=${APP_ID:-2857200}
+      - AUTO_UPDATE=${AUTO_UPDATE:-true}
       - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL:-}
     volumes:
       - ./game_data:/game

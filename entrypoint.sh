@@ -6,6 +6,9 @@ export CPU_MHZ=2000
 
 # Configuration variables with environment defaults
 APP_ID=${APP_ID:-2857200}
+AUTO_UPDATE=${AUTO_UPDATE:-true}
+STEAMCMD_BIN=${STEAMCMD_BIN:-/steamcmd/steamcmd.sh}
+GAME_DIR=${GAME_DIR:-/game}
 GAME_PORT=${GAME_PORT:-7777}
 QUERY_PORT=${QUERY_PORT:-27015}
 SERVER_NAME=${SERVER_NAME:-"My Abiotic Factor Server"}
@@ -28,17 +31,29 @@ echo "=================================================="
 echo " Starting Abiotic Factor Dedicated Server (Wine)"
 echo "=================================================="
 
+case "$AUTO_UPDATE" in
+  true|false) ;;
+  *)
+    echo "ERROR: AUTO_UPDATE must be true or false, got '$AUTO_UPDATE'"
+    exit 1
+    ;;
+esac
+
 # Download/Update server files
-echo "[1/2] Checking for game server updates via SteamCMD..."
-/steamcmd/steamcmd.sh \
-  +force_install_dir /game \
-  +login anonymous \
-  +@sSteamCmdForcePlatformType windows \
-  +app_update "${APP_ID}" validate \
-  +quit
+if [ "$AUTO_UPDATE" = true ]; then
+  echo "[1/2] Checking for game server updates via SteamCMD..."
+  "$STEAMCMD_BIN" \
+    +force_install_dir "$GAME_DIR" \
+    +login anonymous \
+    +@sSteamCmdForcePlatformType windows \
+    +app_update "${APP_ID}" validate \
+    +quit
+else
+  echo "[1/2] AUTO_UPDATE=false: skipping SteamCMD game-file update."
+fi
 
 echo "[2/2] Launching Abiotic Factor Dedicated Server..."
-cd /game
+cd "$GAME_DIR"
 
 EXE_PATH="./AbioticFactor/Binaries/Win64/AbioticFactorServer-Win64-Shipping.exe"
 
